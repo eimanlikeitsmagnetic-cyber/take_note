@@ -43,11 +43,25 @@ class _MainAppState extends State<MainApp> {
     _generateThemes();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    ScreenUtil.init(context, designSize: const Size(390, 884));
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text("Hello World"))),
-    ); // MaterialApp
+  
+@override
+Widget build(BuildContext context) {
+  ScreenUtil.init(context, designSize: const Size(390, 844));
+  return Obx(() {
+    final brightness = _viewController.state.value;
+    final themeMode = switch (brightness) {
+      Brightness.light => ThemeMode.light,
+      Brightness.dark => ThemeMode.dark,
+    };
+    return GetMaterialApp(
+      title: 'Take Note',
+      debugShowCheckedModeBanner: false,
+      themeMode: themeMode,
+      theme: _themes[0],
+      darkTheme: _themes[1],
+      initialRoute: '/onboarding',
+      getPages: appScreens,
+      ); //GetMaterialApp
+    }); //Obx
   }
-}
+}   
