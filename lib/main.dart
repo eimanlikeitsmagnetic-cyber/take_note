@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:take_note/controllers/view_controller.dart';
+import 'package:take_note/router.dart';
 
 void main() {
   runApp(const MainApp());
@@ -17,15 +18,15 @@ class MainApp extends StatefulWidget {
 
 class _MainAppState extends State<MainApp> {
   late List<ThemeData> _themes;
-  final ViewController viewController = Get.put(ViewController());
+  final ViewController _viewController = Get.put(ViewController());
 
   void _generateThemes() {
     final themes = <ThemeData>[];
-    for (final brightness in [Brightness.light, Brightness.dark]) {
+    for (final brightness in {Brightness.light, Brightness.dark}) {
       themes.add(
         ThemeData(
           brightness: brightness,
-          colorSchemeSeed: const Color.fromARGB(255, 255, 0, 170),
+          colorSchemeSeed: const Color.fromARGB(255, 185, 79, 255),
           textTheme: GoogleFonts.geologicaTextTheme(
             const TextTheme(
               headlineLarge: TextStyle(fontWeight: FontWeight.w600),
@@ -36,32 +37,31 @@ class _MainAppState extends State<MainApp> {
     }
     _themes = themes;
   }
-   
-    @override
+
+  @override
   void initState() {
     super.initState();
     _generateThemes();
   }
 
-  
-@override
-Widget build(BuildContext context) {
-  ScreenUtil.init(context, designSize: const Size(390, 844));
-  return Obx(() {
-    final brightness = _viewController.state.value;
-    final themeMode = switch (brightness) {
-      Brightness.light => ThemeMode.light,
-      Brightness.dark => ThemeMode.dark,
-    };
-    return GetMaterialApp(
-      title: 'Take Note',
-      debugShowCheckedModeBanner: false,
-      themeMode: themeMode,
-      theme: _themes[0],
-      darkTheme: _themes[1],
-      initialRoute: '/onboarding',
-      getPages: appScreens,
-      ); //GetMaterialApp
-    }); //Obx
+  @override
+  Widget build(BuildContext context) {
+    ScreenUtil.init(context, designSize: const Size(390, 844));
+    return Obx(() {
+      final brightness = _viewController.state.value;
+      final themeMode = switch (brightness) {
+        Brightness.light => ThemeMode.light,
+        Brightness.dark => ThemeMode.dark,
+      };
+      return GetMaterialApp(
+        title: 'Take Note',
+        debugShowCheckedModeBanner: false,
+        themeMode: themeMode,
+        theme: _themes[0],
+        darkTheme: _themes[1],
+        initialRoute: '/onboarding',
+        getPages: appScreens,
+      );
+    });
   }
-}   
+}

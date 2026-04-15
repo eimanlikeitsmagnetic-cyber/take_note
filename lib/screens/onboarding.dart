@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -7,38 +9,39 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          Text(
-            'Hello, Note Taker!',
-            style: Theme.of(context).textTheme.headlineLarge,
-            textAlign: TextAlign.center,
-          ),
-
-          Container(
-            margin: EdgeInsets.symmetric(vertical: 30.h),
-            height: 200.h,
-            child: Image.asset('assets/04bd8b52-f329-4dff-9d11-8ff89652f722.png'),
-          ),
-
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              elevation: 2,
-              padding: EdgeInsets.symmetric(
-                horizontal: 70.w,
-                vertical: 15.h,
+      resizeToAvoidBottomInset: false,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              'Hello, Note Taker!',
+              style: Theme.of(context).textTheme.headlineLarge,
+              textAlign: TextAlign.center,
+            ),
+            Container(
+              margin: EdgeInsets.symmetric(vertical: 30.h),
+              height: 200.h,
+              child: Image.asset('assets/onboard.png'),
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                elevation: 2,
+                padding: EdgeInsets.symmetric(horizontal: 70.w, vertical: 15.h),
+              ),
+              onPressed: () {
+                Get.toNamed('/auth');
+              },
+              child: Text(
+                'Let\'s Go!',
+                style: GoogleFonts.geologica(
+                  fontWeight: FontWeight.w300,
+                  fontSize: 18.sp,
+                ),
               ),
             ),
-            onPressed: () {},
-            child: Text(
-              "Let's Go!",
-              style: GoogleFonts.geologica(
-                fontWeight: FontWeight.w300,
-                fontSize: 18.sp,
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
